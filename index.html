@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>020 Analytics | Data Automation &amp; Reporting</title>
+    <meta name="description" content="Perth-based data consultant. Less manual data entry, clearer numbers. I automate manual reporting, build live dashboards and use machine learning to forecast demand for small and medium businesses.">
+    
+    <!-- Open Graph / Social Metadata -->
+    <meta property="og:title" content="020 Analytics | Data Automation &amp; Reporting">
+    <meta property="og:description" content="Less manual data entry, clearer numbers. Turn spreadsheets into automated workflows, live dashboards and machine learning forecasts.">
+    <meta property="og:type" content="website">
+    <!-- TODO: set your live URL and a 1200x630 image -->
+    <meta property="og:url" content="https://020.github.io/">
+    <meta property="og:image" content="https://020.github.io/og-image.png">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navyDark: '#0A2540',
+                        navyDeep: '#102A43',
+                        navyPrimary: '#1E3A8A',
+                        tealPrimary: '#0284C7',
+                        tealVibrant: '#06B6D4',
+                        cyanBright: '#00A8CC',
+                        slateBg: '#F8FAFC',
+                        cardBg: '#FFFFFF',
+                        borderLight: '#E2E8F0',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .gradient-logo-text {
+            background: linear-gradient(135deg, #102A43 0%, #0284C7 60%, #06B6D4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, #102A43 0%, #1E3A8A 50%, #0284C7 100%);
+        }
+        .bg-gradient-teal {
+            background: linear-gradient(135deg, #0284C7 0%, #06B6D4 100%);
+        }
+        .bg-gradient-subtle {
+            background: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 100%);
+        }
+        .shadow-glow {
+            box-shadow: 0 10px 30px -10px rgba(2, 132, 199, 0.15);
+        }
+        input[type=range] {
+            accent-color: #0284C7;
+        }
+    </style>
+</head>
+<body class="bg-slateBg text-gray-800 font-sans antialiased selection:bg-tealVibrant selection:text-white">
+
+    <!-- NAVBAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-borderLight shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 flex items-center justify-center transition-transform group-hover:scale-105">
+                    <svg viewBox="0 0 160 100" class="w-full h-full">
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#102A43" />
+                                <stop offset="50%" stop-color="#0284C7" />
+                                <stop offset="100%" stop-color="#06B6D4" />
+                            </linearGradient>
+                        </defs>
+                        <line x1="30" y1="70" x2="80" y2="30" stroke="url(#logoGrad)" stroke-width="8" stroke-linecap="round" />
+                        <line x1="80" y1="30" x2="130" y2="70" stroke="url(#logoGrad)" stroke-width="8" stroke-linecap="round" />
+                        <line x1="70" y1="75" x2="130" y2="70" stroke="url(#logoGrad)" stroke-width="8" stroke-linecap="round" />
+                        <line x1="70" y1="75" x2="120" y2="30" stroke="url(#logoGrad)" stroke-width="8" stroke-linecap="round" />
+                        <circle cx="30" cy="70" r="14" fill="#102A43" />
+                        <circle cx="80" cy="30" r="14" fill="#0284C7" />
+                        <circle cx="70" cy="75" r="14" fill="#1E3A8A" />
+                        <circle cx="120" cy="30" r="14" fill="#06B6D4" />
+                        <circle cx="130" cy="70" r="14" fill="#0284C7" />
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl font-extrabold tracking-tight text-navyDeep">020</span>
+                        <div class="w-[2px] h-6 bg-borderLight"></div>
+                        <span class="text-xl font-bold tracking-tight text-navyDeep">ANALYTICS</span>
+                    </div>
+                    <span class="text-[10px] font-bold tracking-widest text-tealPrimary uppercase -mt-1">Data Automation &amp; Reporting</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-gray-600">
+                <a href="#about" class="hover:text-tealPrimary transition-colors">About</a>
+                <a href="#services" class="hover:text-tealPrimary transition-colors">Services</a>
+                <a href="#calculator" class="hover:text-tealPrimary transition-colors">Savings Calculator</a>
+                <a href="#projects" class="hover:text-tealPrimary transition-colors">Projects</a>
+                <a href="#pricing" class="hover:text-tealPrimary transition-colors">Pricing</a>
+                <a href="#contact" class="px-5 py-2.5 rounded-xl bg-navyDeep text-white hover:bg-tealPrimary transition-all shadow-sm">Email Me</a>
+            </nav>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-navyDeep hover:bg-slateBg focus:outline-none" aria-label="Toggle Navigation">
+                <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <div id="mobile-drawer" class="hidden md:hidden bg-white border-b border-borderLight px-6 pt-3 pb-6 space-y-4 shadow-lg">
+            <a href="#about" class="mobile-nav-link block py-2 text-gray-700 font-semibold hover:text-tealPrimary">About</a>
+            <a href="#services" class="mobile-nav-link block py-2 text-gray-700 font-semibold hover:text-tealPrimary">Services</a>
+            <a href="#calculator" class="mobile-nav-link block py-2 text-gray-700 font-semibold hover:text-tealPrimary">Savings Calculator</a>
+            <a href="#projects" class="mobile-nav-link block py-2 text-gray-700 font-semibold hover:text-tealPrimary">Projects</a>
+            <a href="#pricing" class="mobile-nav-link block py-2 text-gray-700 font-semibold hover:text-tealPrimary">Pricing</a>
+            <a href="#contact" class="mobile-nav-link block text-center mt-4 py-3 rounded-xl bg-navyDeep text-white font-bold">Email Me</a>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <!-- HERO SECTION -->
+        <section class="min-h-[85vh] flex items-center justify-center bg-gradient-subtle relative overflow-hidden py-16 border-b border-borderLight">
+            <div class="absolute inset-0 bg-[radial-gradient(#CBD5E1_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none"></div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center relative z-10">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-borderLight shadow-sm mb-6">
+                    <span class="w-2.5 h-2.5 rounded-full bg-tealVibrant animate-pulse"></span>
+                    <span class="text-[11px] sm:text-xs font-bold tracking-wide uppercase text-navyDeep">020 Analytics | Data Automation &amp; Reporting</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-navyDeep mb-6 leading-tight">
+                    Less manual data entry, <br>
+                    <span class="gradient-logo-text">clearer numbers.</span>
+                </h1>
+
+                <p class="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto mb-10 leading-relaxed font-normal">
+                    I help growing businesses stop wasting hours on manual reporting and start seeing what's coming. You work directly with me, on a fixed price, with everything documented so you're never locked in.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                    <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-primary text-white font-bold text-base hover:opacity-95 transition-all shadow-lg shadow-navyPrimary/20">
+                        Email Me About Your Task <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                    </a>
+                    <a href="#calculator" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white border border-borderLight text-navyDeep font-semibold hover:border-tealPrimary transition-colors shadow-sm">
+                        Estimate Your Savings <i class="fa-solid fa-calculator ml-2 text-sm text-tealPrimary"></i>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 border-t border-borderLight max-w-4xl mx-auto">
+                    <div>
+                        <div class="text-3xl font-extrabold text-navyDeep">Fixed Price</div>
+                        <div class="text-xs text-gray-500 font-medium mt-1">Clear scope before work starts</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-extrabold text-tealPrimary">Live</div>
+                        <div class="text-xs text-gray-500 font-medium mt-1">Dashboards that stay current</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-extrabold text-navyDeep">Documented</div>
+                        <div class="text-xs text-gray-500 font-medium mt-1">Handover, so no lock-in</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-extrabold text-tealPrimary">Direct</div>
+                        <div class="text-xs text-gray-500 font-medium mt-1">You work with the person who builds it</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT ME SECTION -->
+        <section id="about" class="py-20 bg-white border-b border-borderLight">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-slateBg border border-borderLight rounded-3xl p-8 sm:p-12 shadow-sm">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                        <div class="text-center md:text-left flex flex-col items-center md:items-start">
+                            <div class="w-40 h-40 rounded-2xl bg-gradient-to-tr from-navyDeep to-tealPrimary p-1 mb-4 shadow-md">
+                                <img src="vd_pic.jpg" alt="Viet Duong, data analytics consultant" width="460" height="460" loading="lazy" class="w-full h-full object-cover rounded-[14px]">
+                            </div>
+                            <span class="text-navyDeep font-bold text-lg">Viet Duong</span>
+                            <span class="text-tealPrimary text-xs font-bold uppercase tracking-wider">Independent Data Consultant</span>
+                        </div>
+                        <div class="md:col-span-2 space-y-4">
+                            <h3 class="text-2xl font-bold text-navyDeep">Work directly with the person who builds it</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                I’m a Perth-based data analytics consultant with more than 15 years of experience in SQL, Power BI, Python and cloud platforms like Snowflake and Azure. I build the reports and dashboards, and also the automation and forecasting models behind them, so one person can take you from messy data to a working solution.
+                            </p>
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                You work directly with me from the first email to delivery. Projects are fixed-price and plainly scoped: we find your most repetitive task, automate it, and measure the time saved before taking on anything bigger. Everything I build is documented, so your team can run it without me.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="px-3 py-1 rounded-md bg-white border border-borderLight text-gray-600 text-xs font-semibold">Snowflake</span>
+                                <span class="px-3 py-1 rounded-md bg-white border border-borderLight text-gray-600 text-xs font-semibold">Python</span>
+                                <span class="px-3 py-1 rounded-md bg-white border border-borderLight text-gray-600 text-xs font-semibold">Power BI</span>
+                                <span class="px-3 py-1 rounded-md bg-white border border-borderLight text-gray-600 text-xs font-semibold">SQL &amp; Cloud Architecture</span>
+                                <span class="px-3 py-1 rounded-md bg-white border border-borderLight text-gray-600 text-xs font-semibold">ML / Prophet Forecasting</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section id="services" class="py-24 bg-white border-b border-borderLight">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-xs font-bold tracking-widest text-tealPrimary uppercase">What I Do</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navyDeep mt-2 mb-4">Practical Data Work For Small Business</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Dashboards, automation and forecasting aimed at the tasks that eat your week.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Service Card 1 -->
+                    <div class="bg-slateBg border border-borderLight rounded-2xl p-8 hover:border-tealPrimary hover:shadow-glow transition-all flex flex-col justify-between group">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-sky-100 text-tealPrimary flex items-center justify-center text-2xl mb-6 group-hover:bg-gradient-teal group-hover:text-white transition-all">
+                                <i class="fa-solid fa-diagram-project"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-navyDeep mb-3">Automated Data Flows</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                                Connect your accounting system, CRM, invoices and spreadsheets so data moves on its own, including typing into web forms for you, using Python and cloud pipelines.
+                            </p>
+                        </div>
+                        <ul class="text-xs font-semibold text-gray-500 space-y-2 border-t border-borderLight pt-4">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-tealPrimary"></i> Far less copying and re-typing</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-tealPrimary"></i> Flags anything uncertain for review</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service Card 2 -->
+                    <div class="bg-slateBg border border-borderLight rounded-2xl p-8 hover:border-tealPrimary hover:shadow-glow transition-all flex flex-col justify-between group">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-blue-100 text-navyPrimary flex items-center justify-center text-2xl mb-6 group-hover:bg-gradient-primary group-hover:text-white transition-all">
+                                <i class="fa-solid fa-chart-column"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-navyDeep mb-3">Live Dashboards</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                                Replace the weekly Excel report with a Power BI or Streamlit dashboard that is always current and works on your phone.
+                            </p>
+                        </div>
+                        <ul class="text-xs font-semibold text-gray-500 space-y-2 border-t border-borderLight pt-4">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-tealPrimary"></i> Revenue, jobs and cash at a glance</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-tealPrimary"></i> Alerts when a number moves</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service Card 3 -->
+                    <div class="bg-slateBg border border-borderLight rounded-2xl p-8 hover:border-tealPrimary hover:shadow-glow transition-all flex flex-col justify-between group">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-cyan-100 text-cyanBright flex items-center justify-center text-2xl mb-6 group-hover:bg-gradient-teal group-hover:text-white transition-all">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-navyDeep mb-3">Machine Learning Forecasting</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                                Use your own sales history and time-series models like Prophet to forecast demand, plan stock and staffing, and group customers by value.
+                            </p>
+                        </div>
+                        <ul class="text-xs font-semibold text-gray-500 space-y-2 border-t border-borderLight pt-4">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-tealPrimary"></i> Demand forecasts you can act on</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-tealPrimary"></i> Customer value (RFM) segments</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROI & SAVINGS CALCULATOR -->
+        <section id="calculator" class="py-20 bg-gradient-subtle border-b border-borderLight">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6">
+                <div class="bg-white border border-borderLight rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden">
+                    <div class="text-center mb-10">
+                        <span class="text-xs font-bold tracking-widest text-tealPrimary uppercase">Interactive Estimator</span>
+                        <h2 class="text-3xl font-extrabold text-navyDeep mt-1">Automation Savings Calculator (AUD)</h2>
+                        <p class="text-gray-600 text-sm max-w-xl mx-auto mt-2">Estimate what manual reporting and data entry costs you each year, and how much of it automation could realistically win back. This is an estimate, not a quote.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <!-- Input Sliders -->
+                        <div class="lg:col-span-7 space-y-6 bg-slateBg p-6 sm:p-8 rounded-2xl border border-borderLight">
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="text-sm font-bold text-navyDeep">People Handling Reports or Data Entry</label>
+                                    <span id="team-val" class="text-sm font-extrabold text-tealPrimary bg-white px-3 py-1 rounded-lg border border-borderLight">3 People</span>
+                                </div>
+                                <input type="range" id="team-input" min="1" max="25" value="3" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="text-sm font-bold text-navyDeep">Hours Spent per Person / Week</label>
+                                    <span id="hours-val" class="text-sm font-extrabold text-tealPrimary bg-white px-3 py-1 rounded-lg border border-borderLight">5 Hours</span>
+                                </div>
+                                <input type="range" id="hours-input" min="1" max="25" value="5" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="text-sm font-bold text-navyDeep">Average Hourly Rate (AUD)</label>
+                                    <span id="rate-val" class="text-sm font-extrabold text-tealPrimary bg-white px-3 py-1 rounded-lg border border-borderLight">$45 / hr</span>
+                                </div>
+                                <input type="range" id="rate-input" min="20" max="150" step="5" value="45" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <label class="text-sm font-bold text-navyDeep">Share Automation Could Remove</label>
+                                    <span id="recovery-val" class="text-sm font-extrabold text-tealPrimary bg-white px-3 py-1 rounded-lg border border-borderLight">60%</span>
+                                </div>
+                                <input type="range" id="recovery-input" min="10" max="90" step="5" value="60" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                            </div>
+                        </div>
+
+                        <!-- Live Output Results -->
+                        <div class="lg:col-span-5 bg-gradient-primary text-white p-8 rounded-2xl text-center shadow-lg flex flex-col justify-between h-full">
+                            <div>
+                                <span class="text-xs font-bold tracking-widest text-tealVibrant uppercase">Estimated Annual Recoverable Savings</span>
+                                
+                                <div class="my-6">
+                                    <div class="text-xs text-blue-200 uppercase font-semibold">Estimated Yearly Saving</div>
+                                    <div id="savings-output" class="text-4xl sm:text-5xl font-extrabold text-white mt-1">$21,060 AUD</div>
+                                </div>
+
+                                <div class="pt-4 border-t border-blue-800/60 grid grid-cols-2 gap-4 text-center">
+                                    <div>
+                                        <div id="annual-hours" class="text-2xl font-bold text-tealVibrant">468 hrs</div>
+                                        <div class="text-[11px] text-gray-300">Hours Reclaimed / Year</div>
+                                    </div>
+                                    <div>
+                                        <div id="current-cost" class="text-2xl font-bold text-tealVibrant">$35,100</div>
+                                        <div class="text-[11px] text-gray-300">Current Yearly Cost</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a href="#contact" class="mt-8 block py-3.5 px-6 rounded-xl bg-tealVibrant text-navyDeep font-bold text-sm hover:bg-white transition-colors shadow-md">
+                                Talk Through Your Numbers
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CASE STUDIES / PROJECT SHOWCASE -->
+        <section id="projects" class="py-24 bg-white border-b border-borderLight">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-xs font-bold tracking-widest text-tealPrimary uppercase">Portfolio</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navyDeep mb-2">Example Projects</h2>
+                    <p class="text-gray-600 max-w-lg mx-auto">Portfolio builds on sample or synthetic data, showing the kind of work I deliver for clients.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                    <!-- Project 1 -->
+                    <div class="bg-slateBg border border-borderLight rounded-2xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+                        <div class="p-8">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-sky-100 text-tealPrimary">Python OCR Automation</span>
+                                <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md">Sample data demo</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-navyDeep mb-3">Invoice Reader</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                                Problem: invoices arrive as PDFs, scans, photos and Word files, and someone types them into Excel. Build: drop a folder of invoices on it and get one spreadsheet back, with uncertain items sent to a Needs review sheet.
+                            </p>
+                            <a href="pdf2xlsx.gif" target="_blank" rel="noopener" class="block mb-4">
+                                <img src="pdf2xlsx-thumbnail.png" alt="Watch the invoice reader demo" loading="lazy" class="w-full h-auto rounded-xl border border-borderLight">
+                                <span class="block mt-2 text-xs font-bold text-tealPrimary">Click to watch the demo</span>
+                            </a>
+                            <div class="bg-navyDeep p-4 rounded-xl font-mono text-xs text-blue-100 space-y-1">
+                                <div class="text-tealVibrant"># Sample Pipeline Workflow</div>
+                                <div>&gt; PDF Ingest -&gt; OCR Parse -&gt; Validation Check</div>
+                                <div class="text-emerald-400">&gt; Output: 1 spreadsheet + Needs review sheet</div>
+                            </div>
+                        </div>
+                        <div class="bg-white px-8 py-4 border-t border-borderLight flex items-center justify-between text-xs text-gray-500 font-medium">
+                            <span>Tech: Python, OCR, Pandas, Excel</span>
+                            <!-- TODO: replace with your invoice reader repo URL -->
+                            <a href="https://github.com/YOUR-USERNAME/invoice-reader" target="_blank" rel="noopener" class="text-tealPrimary hover:underline font-bold"><i class="fa-brands fa-github mr-1"></i>View code on GitHub</a>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="bg-slateBg border border-borderLight rounded-2xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+                        <div class="p-8">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-blue-100 text-navyPrimary">Machine Learning / Power BI</span>
+                                <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md">Sample data demo</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-navyDeep mb-3">Sales Dashboard &amp; Forecast</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                                Problem: reports are built by hand each week and nobody trusts the numbers. Build: cleaned data, a Power BI dashboard and a Prophet forecasting notebook, using the AdventureWorks sample dataset.
+                            </p>
+                            <a href="dashboard.gif" target="_blank" rel="noopener" class="block mb-4">
+                                <img src="dashboard-thumbnail.png" alt="Watch the sales dashboard demo" loading="lazy" class="w-full h-auto rounded-xl border border-borderLight">
+                                <span class="block mt-2 text-xs font-bold text-tealPrimary">Click to watch the demo</span>
+                            </a>
+                            <div class="bg-navyDeep p-4 rounded-xl font-mono text-xs text-blue-100 space-y-1">
+                                <div class="text-tealVibrant"># Model Output Metric</div>
+                                <div>&gt; Rolling revenue forecast with seasonality</div>
+                                <div class="text-emerald-400">&gt; Forecast chart feeds the dashboard</div>
+                            </div>
+                        </div>
+                        <div class="bg-white px-8 py-4 border-t border-borderLight flex items-center justify-between text-xs text-gray-500 font-medium">
+                            <span>Tech: Python, Prophet, Power BI, SQL</span>
+                            <!-- TODO: replace with your repo URL (the repo holding the notebook and demo GIF) -->
+                            <a href="https://github.com/YOUR-USERNAME/sales-dashboard-forecast" target="_blank" rel="noopener" class="text-tealPrimary hover:underline font-bold"><i class="fa-brands fa-github mr-1"></i>View code on GitHub</a>
+                        </div>
+                    </div>
+                    <!-- Project 3 -->
+                    <div class="bg-slateBg border border-borderLight rounded-2xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+                        <div class="p-8">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-cyan-100 text-cyanBright">Playwright Automation</span>
+                                <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md">Sample data demo</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-navyDeep mb-3">Automatic Web Form Entry</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                                Problem: staff re-type the same details from a spreadsheet into a website or portal, one form at a time. Build: a script that reads each row, fills in and submits the form, and logs the result, stopping and flagging any row that fails.
+                            </p>
+                            <a href="autofill.gif" target="_blank" rel="noopener" class="block mb-4">
+                                <img src="autofill-thumbnail.png" alt="Watch the web form demo" loading="lazy" class="w-full h-auto rounded-xl border border-borderLight">
+                                <span class="block mt-2 text-xs font-bold text-tealPrimary">Click to watch the demo</span>
+                            </a>
+                            <div class="bg-navyDeep p-4 rounded-xl font-mono text-xs text-blue-100 space-y-1">
+                                <div class="text-tealVibrant"># Sample Workflow</div>
+                                <div>&gt; Spreadsheet row -&gt; Fill form -&gt; Submit -&gt; Log</div>
+                                <div class="text-emerald-400">&gt; Failed rows flagged for review</div>
+                            </div>
+                        </div>
+                        <div class="bg-white px-8 py-4 border-t border-borderLight flex items-center justify-between text-xs text-gray-500 font-medium">
+                            <span>Tech: Python, Playwright, Excel</span>
+                            <!-- TODO: replace with your autofill repo URL -->
+                            <a href="https://github.com/YOUR-USERNAME/web-form-autofill" target="_blank" rel="noopener" class="text-tealPrimary hover:underline font-bold"><i class="fa-brands fa-github mr-1"></i>View code on GitHub</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICING SIGNALS -->
+        <section id="pricing" class="py-24 bg-gradient-subtle border-b border-borderLight">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <span class="text-xs font-bold tracking-widest text-tealPrimary uppercase">Transparent Pricing</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navyDeep mb-2">Ways to Work Together</h2>
+                    <p class="text-gray-600 max-w-xl mx-auto">Start small with an audit, then build only what pays for itself. Every price is fixed and agreed before work starts.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <!-- Tier 1: Process Audit -->
+                    <div class="bg-white border-2 border-tealPrimary p-8 rounded-3xl flex flex-col justify-between shadow-lg relative">
+                        <div class="absolute -top-3.5 right-8 bg-tealPrimary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">Start Here</div>
+                        <div>
+                            <span class="text-tealPrimary text-xs font-bold uppercase tracking-wider">Low-Risk First Step</span>
+                            <h3 class="text-2xl font-extrabold text-navyDeep mt-1 mb-3">Process Audit</h3>
+                            <div class="text-3xl font-black text-navyDeep mb-4">From $750 <span class="text-sm font-normal text-gray-500">AUD</span></div>
+                            <p class="text-gray-600 text-sm mb-6 leading-relaxed">We map one repetitive task and you get a written plan and a fixed quote for fixing it. No obligation to go further.</p>
+                            <ul class="text-sm text-gray-600 space-y-3 mb-8">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-tealPrimary"></i> One process mapped end to end</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-tealPrimary"></i> Written plan and time-saving estimate</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-tealPrimary"></i> Fixed quote for the build</li>
+                            </ul>
+                        </div>
+                        <a href="#contact" class="block text-center bg-gradient-primary text-white font-bold py-3.5 rounded-xl text-sm transition-all shadow-md">Get in Touch</a>
+                    </div>
+
+                    <!-- Tier 2: Automation Pilot -->
+                    <div class="bg-white border border-borderLight p-8 rounded-3xl flex flex-col justify-between shadow-sm">
+                        <div>
+                            <span class="text-tealPrimary text-xs font-bold uppercase tracking-wider">Quick Win</span>
+                            <h3 class="text-2xl font-extrabold text-navyDeep mt-1 mb-3">Automation Pilot</h3>
+                            <div class="text-3xl font-black text-navyDeep mb-4">From $2,500 <span class="text-sm font-normal text-gray-500">AUD</span></div>
+                            <p class="text-gray-600 text-sm mb-6 leading-relaxed">Ideal for automating one spreadsheet task, connecting two systems, or building a first dashboard.</p>
+                            <ul class="text-sm text-gray-600 space-y-3 mb-8">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-tealPrimary"></i> One workflow built and tested</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-tealPrimary"></i> Python script or Power BI dashboard</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-tealPrimary"></i> Handover and team documentation</li>
+                            </ul>
+                        </div>
+                        <a href="#contact" class="block text-center bg-slateBg hover:bg-gray-100 text-navyDeep font-bold py-3.5 rounded-xl text-sm transition-all border border-borderLight">Get in Touch</a>
+                    </div>
+
+                    <!-- Tier 3: Full Build -->
+                    <div class="bg-white border border-borderLight p-8 rounded-3xl flex flex-col justify-between shadow-sm">
+                        <div>
+                            <span class="text-tealPrimary text-xs font-bold uppercase tracking-wider">Larger Projects</span>
+                            <h3 class="text-2xl font-extrabold text-navyDeep mt-1 mb-3">Pipeline &amp; Dashboard Suite</h3>
+                            <div class="text-3xl font-black text-navyDeep mb-4">Custom Scope <span class="text-sm font-normal text-gray-500">(Fixed Price)</span></div>
+                            <p class="text-gray-600 text-sm mb-6 leading-relaxed">Several data sources brought into one cloud warehouse, with live Power BI reporting on top.</p>
+                            <ul class="text-sm text-gray-600 space-y-3 mb-8">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-tealPrimary"></i> End-to-end data pipeline</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-tealPrimary"></i> Automated cleaning and error handling</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-tealPrimary"></i> Multi-page Power BI dashboards</li>
+                            </ul>
+                        </div>
+                        <a href="#contact" class="block text-center bg-slateBg hover:bg-gray-100 text-navyDeep font-bold py-3.5 rounded-xl text-sm transition-all border border-borderLight">Get in Touch</a>
+                    </div>
+                </div>
+                <p class="text-center text-xs text-gray-500 mt-10">Prices in AUD. Final quotes depend on scope and are fixed before work begins.</p>
+            </div>
+        </section>
+
+        <!-- EMAIL & CONTACT SECTION -->
+        <section id="contact" class="py-24 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+                <span class="text-xs font-bold tracking-widest text-tealPrimary uppercase">Contact</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navyDeep mt-1 mb-4">Get in Touch</h2>
+                <p class="text-gray-600 mb-10 max-w-xl mx-auto text-sm leading-relaxed">Send me a short email about where your team loses the most time. You will leave with a clear next step, whether or not we work together.</p>
+                
+                <div class="bg-slateBg rounded-3xl border border-borderLight overflow-hidden shadow-xl mb-8 p-4">
+                    <div class="text-center">
+                    <p class="text-gray-600 mb-6">Tell me which task takes up too much of your week, roughly how often you do it, and what files or systems it involves.</p>
+                    <a href="mailto:contact@020analytics.com?subject=Automation%20enquiry" class="inline-block bg-gradient-primary text-white font-bold py-3.5 px-8 rounded-xl shadow-md">Email Me</a>
+                </div>
+                </div>
+
+                <!-- Fallback Email Contact -->
+                <div class="text-gray-600 text-sm">
+                    Button not working? Write to
+                    <a href="mailto:contact@020analytics.com" class="text-tealPrimary font-bold hover:underline">contact@020analytics.com</a> and I will reply within one business day.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-navyDeep text-white border-t border-navyPrimary py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-gray-700">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8">
+                        <svg viewBox="0 0 160 100" class="w-full h-full">
+                            <line x1="30" y1="70" x2="80" y2="30" stroke="#06B6D4" stroke-width="10" stroke-linecap="round" />
+                            <line x1="80" y1="30" x2="130" y2="70" stroke="#06B6D4" stroke-width="10" stroke-linecap="round" />
+                            <circle cx="30" cy="70" r="14" fill="#FFFFFF" />
+                            <circle cx="80" cy="30" r="14" fill="#06B6D4" />
+                            <circle cx="130" cy="70" r="14" fill="#FFFFFF" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight">020 ANALYTICS</span>
+                </div>
+
+                <div class="text-xs text-gray-400">
+                    Data Automation &amp; Reporting • Independent Consultant
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col items-center text-center text-xs text-gray-400 gap-2">
+                <p>© 2026 020 Analytics. Perth, Western Australia. ABN: 73 535 330 190</p>
+                <div class="text-gray-500">
+                    This site collects no personal information itself.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // 1. Mobile Navigation Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const drawer = document.getElementById('mobile-drawer');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        menuBtn.addEventListener('click', () => {
+            drawer.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => drawer.classList.add('hidden'));
+        });
+
+        // 2. Interactive ROI Calculator Logic
+        const teamInput = document.getElementById('team-input');
+        const hoursInput = document.getElementById('hours-input');
+        const rateInput = document.getElementById('rate-input');
+        const recoveryInput = document.getElementById('recovery-input');
+
+        const teamVal = document.getElementById('team-val');
+        const hoursVal = document.getElementById('hours-val');
+        const rateVal = document.getElementById('rate-val');
+        const recoveryVal = document.getElementById('recovery-val');
+
+        const savingsOutput = document.getElementById('savings-output');
+        const annualHoursOutput = document.getElementById('annual-hours');
+        const currentCostOutput = document.getElementById('current-cost');
+
+        function updateCalculator() {
+            const team = parseInt(teamInput.value);
+            const hours = parseInt(hoursInput.value);
+            const rate = parseInt(rateInput.value);
+            const recovery = parseInt(recoveryInput.value) / 100;
+
+            teamVal.innerText = `${team} ${team === 1 ? 'Person' : 'People'}`;
+            hoursVal.innerText = `${hours} Hours`;
+            rateVal.innerText = `$${rate} / hr`;
+            recoveryVal.innerText = `${recoveryInput.value}%`;
+
+            const annualHoursLost = team * hours * 52;
+            const recoverableHours = Math.round(annualHoursLost * recovery);
+            const recoverableCost = Math.round(recoverableHours * rate);
+
+            savingsOutput.innerText = `$${recoverableCost.toLocaleString()} AUD`;
+            currentCostOutput.innerText = `$${Math.round(annualHoursLost * rate).toLocaleString()}`;
+            annualHoursOutput.innerText = `${recoverableHours.toLocaleString()} hrs`;
+        }
+
+        teamInput.addEventListener('input', updateCalculator);
+        hoursInput.addEventListener('input', updateCalculator);
+        rateInput.addEventListener('input', updateCalculator);
+        recoveryInput.addEventListener('input', updateCalculator);
+
+        updateCalculator();
+    </script>
+</body>
+</html>
